@@ -3,8 +3,8 @@
 
 void edit_island(char **world, int y, int x, int count)
 {
-	int new_y;
-	int new_x;
+	int mov_y;
+	int mov_x;
 	int move_y[13] = {0, -1, -1, -1, 0, 0, 1, 1, 1};
 	int move_x[13] = {0, 0, -1, 1, -1, 1, 0, -1, 1};
 
@@ -18,12 +18,12 @@ void edit_island(char **world, int y, int x, int count)
 		if (world[y][x] == 0 || (y == 13 && i >= 6 && i <= 8))
 			return;
 
-		new_y = y + move_y[i];
-		new_x = x + move_x[i];
+		mov_y = y + move_y[i];
+		mov_x = x + move_x[i];
 
-		if (world[new_y][new_x] == 'X') {
-			world[new_y][new_x] = count + '0';
-			edit_island(world, new_y, new_x, count);
+		if (world[mov_y][mov_x] == 'X') {
+			world[mov_y][mov_x] = count + '0';
+			edit_island(world, mov_y, mov_x, count);
 		}
 	}
 }
